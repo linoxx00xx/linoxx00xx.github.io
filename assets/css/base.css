@@ -1,5 +1,5 @@
 /* ============================================================
-   base.css —— 重置、排版、入场动画
+   base.css —— 重置、排版、页面入场
    ============================================================ */
 
 *,
@@ -10,16 +10,13 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-}
-
-html,
-body {
-  height: 100%;
+  scrollbar-gutter: stable;
 }
 
 body {
   margin: 0;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -60,6 +57,12 @@ button {
   border: 0;
   padding: 0;
   cursor: pointer;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 img,
@@ -104,20 +107,35 @@ svg {
   top: 14px;
 }
 
-/* ---------- 分屏入场 ---------- */
+/* ---------- 切页入场 ---------- */
+.page {
+  animation: page-in 0.45s var(--ease) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 html.js [data-anim] {
   opacity: 0;
 }
 
-html.js .screen.is-active [data-anim] {
-  animation: rise 0.75s var(--ease) forwards;
+html.js .page [data-anim] {
+  animation: rise 0.7s var(--ease) forwards;
   animation-delay: var(--d, 0ms);
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -126,11 +144,12 @@ html.js .screen.is-active [data-anim] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-anim] {
-    opacity: 1;
+  .page,
+  html.js .page [data-anim] {
+    animation: none;
   }
 
-  html.js .screen.is-active [data-anim] {
-    animation: none;
+  html.js [data-anim] {
+    opacity: 1;
   }
 }

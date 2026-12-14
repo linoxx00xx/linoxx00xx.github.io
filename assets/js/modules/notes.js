@@ -8,8 +8,8 @@ export default {
   label: '笔记',
   order: 50,
   render() {
-    return el('section', { class: 'screen', id: 'notes' }, [
-      el('div', { class: 'screen-inner' }, [
+    return el('div', { class: 'page', id: 'notes' }, [
+      el('div', { class: 'shell' }, [
         el('div', { class: 'split' }, [
           el('p', { class: 'split-label', 'data-anim': '' }, notes.label),
           el('div', {}, [

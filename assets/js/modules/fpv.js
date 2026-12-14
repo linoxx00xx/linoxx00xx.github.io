@@ -8,14 +8,12 @@ export default {
   label: 'LINOFPV',
   order: 30,
   render() {
-    return el('section', { class: 'screen', id: 'fpv' }, [
-      el('div', { class: 'screen-inner' }, [
+    return el('div', { class: 'page', id: 'fpv' }, [
+      el('div', { class: 'shell' }, [
         el('div', { class: 'split' }, [
           el('p', { class: 'split-label', 'data-anim': '' }, fpv.label),
           el('div', {}, [
-            el('div', { class: 'fpv-head' }, [
-              el('div', { class: 'fpv-logo', 'data-anim': '', style: { '--d': '50ms' } }, fpv.logo),
-            ]),
+            el('div', { class: 'fpv-logo', 'data-anim': '', style: { '--d': '40ms' } }, fpv.logo),
             el('h2', { class: 'title', 'data-anim': '', style: { '--d': '90ms' } }, fpv.title),
             el('p', { class: 'sub', 'data-anim': '', style: { '--d': '130ms' } }, fpv.desc),
             el(
@@ -27,7 +25,7 @@ export default {
                   {
                     class: 'glass fpv-card',
                     'data-anim': '',
-                    style: { '--d': `${230 + index * 60}ms` },
+                    style: { '--d': `${170 + index * 60}ms` },
                   },
                   [
                     el('span', { class: 'fpv-k' }, card.k),
@@ -39,7 +37,7 @@ export default {
             ),
             el(
               'div',
-              { class: 'fpv-log', 'data-anim': '', style: { '--d': '480ms' } },
+              { class: 'fpv-log', 'data-anim': '', style: { '--d': '420ms' } },
               fpv.logs.map((item) =>
                 el('div', { class: 'fpv-log-row' }, [
                   el('span', { class: 'fpv-log-date' }, item.date),
@@ -48,7 +46,7 @@ export default {
                 ])
               )
             ),
-            el('p', { class: 'footnote', 'data-anim': '', style: { '--d': '530ms' } }, fpv.note),
+            el('p', { class: 'footnote', 'data-anim': '', style: { '--d': '470ms' } }, fpv.note),
           ]),
         ]),
       ]),

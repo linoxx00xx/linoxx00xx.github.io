@@ -23,11 +23,7 @@ function copyButton(text) {
 
 function contactRow(item, index) {
   const value = item.href
-    ? el(
-        'a',
-        { href: item.href, ...externalAttrs(item.href) },
-        item.value
-      )
+    ? el('a', { href: item.href, ...externalAttrs(item.href) }, item.value)
     : el('span', {}, item.value);
 
   return el(
@@ -50,8 +46,8 @@ export default {
   label: '联系',
   order: 60,
   render() {
-    return el('section', { class: 'screen', id: 'contact' }, [
-      el('div', { class: 'screen-inner' }, [
+    return el('div', { class: 'page', id: 'contact' }, [
+      el('div', { class: 'shell' }, [
         el('div', { class: 'split' }, [
           el('p', { class: 'split-label', 'data-anim': '' }, contact.label),
           el('div', {}, [

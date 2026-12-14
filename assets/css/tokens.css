@@ -25,6 +25,7 @@
   --glass-line-2: rgba(255, 255, 255, 0.20);
   --glass-hi: rgba(255, 255, 255, 0.14);
   --nav-bg: rgba(5, 6, 10, 0.58);
+  --nav-bg-solid: rgba(5, 6, 10, 0.82);
   --blur: 26px;
   --blob-opacity: 0.62;
 
@@ -38,7 +39,8 @@
   --radius-sm: 12px;
   --pill: 999px;
 
-  --nav-h: 64px;
+  --nav-h: 68px;
+  --nav-h-compact: 52px;
   --gutter: clamp(20px, 4.5vw, 56px);
   --maxw: 1120px;
 
@@ -59,6 +61,7 @@
   --glass-line-2: rgba(13, 16, 22, 0.12);
   --glass-hi: rgba(255, 255, 255, 0.95);
   --nav-bg: rgba(240, 243, 249, 0.62);
+  --nav-bg-solid: rgba(240, 243, 249, 0.88);
   --blob-opacity: 0.5;
 
   --accent: #1f6fe0;

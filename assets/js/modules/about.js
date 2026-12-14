@@ -8,8 +8,8 @@ export default {
   label: '关于',
   order: 20,
   render() {
-    return el('section', { class: 'screen', id: 'about' }, [
-      el('div', { class: 'screen-inner' }, [
+    return el('div', { class: 'page', id: 'about' }, [
+      el('div', { class: 'shell' }, [
         el('div', { class: 'split' }, [
           el('p', { class: 'split-label', 'data-anim': '' }, about.label),
           el('div', {}, [

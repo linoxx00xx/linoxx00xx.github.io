@@ -4,39 +4,40 @@ import { site } from '../data/site.js';
 const { projects } = site;
 
 function projectRow(item, index) {
-  const body = el('div', { class: 'row-main' }, [
-    el(
-      'div',
-      { class: 'row-title' },
-      item.href ? el('a', { href: item.href, ...externalAttrs(item.href) }, item.title) : el('span', {}, item.title)
-    ),
-    el('p', { class: 'row-desc' }, item.desc),
-    item.tags && item.tags.length
-      ? el('ul', { class: 'tags' }, item.tags.map((tag) => el('li', { class: 'tag' }, tag)))
-      : null,
-  ]);
-
   const content = [
     el('span', { class: 'row-date' }, item.year || '—'),
-    body,
+    el('div', { class: 'row-main' }, [
+      el(
+        'div',
+        { class: 'row-title' },
+        item.href
+          ? el('a', { href: item.href, ...externalAttrs(item.href) }, item.title)
+          : el('span', {}, item.title)
+      ),
+      el('p', { class: 'row-desc' }, item.desc),
+      item.tags && item.tags.length
+        ? el('ul', { class: 'tags' }, item.tags.map((tag) => el('li', { class: 'tag' }, tag)))
+        : null,
+    ]),
     el(
       'span',
       { class: 'row-tail' },
-      item.href ? [el('span', { class: 'row-arrow', 'aria-hidden': 'true' }, '→')] : [el('span', {}, '待补')]
+      item.href ? el('span', { class: 'row-arrow', 'aria-hidden': 'true' }, '→') : el('span', {}, '待补')
     ),
   ];
 
-  return el(
-    item.href ? 'a' : 'div',
-    {
-      class: 'row',
-      href: item.href,
-      ...(item.href ? externalAttrs(item.href) : {}),
-      'data-anim': '',
-      style: { '--d': `${140 + index * 60}ms` },
-    },
-    content
-  );
+  const props = {
+    class: 'row',
+    'data-anim': '',
+    style: { '--d': `${140 + index * 60}ms` },
+  };
+
+  if (item.href) {
+    props.href = item.href;
+    Object.assign(props, externalAttrs(item.href));
+  }
+
+  return el(item.href ? 'a' : 'div', props, content);
 }
 
 export default {
@@ -44,8 +45,8 @@ export default {
   label: '作品',
   order: 40,
   render() {
-    return el('section', { class: 'screen', id: 'projects' }, [
-      el('div', { class: 'screen-inner' }, [
+    return el('div', { class: 'page', id: 'projects' }, [
+      el('div', { class: 'shell' }, [
         el('div', { class: 'split' }, [
           el('p', { class: 'split-label', 'data-anim': '' }, projects.label),
           el('div', {}, [

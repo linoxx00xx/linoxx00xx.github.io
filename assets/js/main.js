@@ -1,18 +1,19 @@
 /**
  * main.js —— 启动
  *
- * 页面是横向分屏：每个模块返回一个 .screen，按 order 排进 #main.rail。
- * 翻页、导航高亮、圆点、页码都由 pager.js 统一驱动。
+ * 菜单点击 = 换页（hash 路由）；页面内部正常上下滚动。
+ * 顶栏会随滚动收窄 + 底部进度条。
  *
- * 加一屏只要两步：
+ * 加一页只要两步：
  *   1. 在 assets/js/modules/ 下新建文件，default export 模块对象
  *   2. 下面的 import 和 MODULES 各加一行
  */
 
 import { el, clear } from './core/dom.js';
 import { defineModule, getModules } from './core/registry.js';
-import { createPager } from './core/pager.js';
+import { createRouter } from './core/router.js';
 import { initTheme, createThemeToggle } from './core/theme.js';
+import { createAI } from './features/ai.js';
 import { site } from './data/site.js';
 
 import home from './modules/home.js';
@@ -24,8 +25,6 @@ import contact from './modules/contact.js';
 
 const MODULES = [home, about, fpv, projects, notes, contact];
 
-let pager = null;
-
 /* ---------- 顶部导航 ---------- */
 function buildNav(modules) {
   const nav = document.getElementById('nav');
@@ -33,110 +32,49 @@ function buildNav(modules) {
   clear(nav);
 
   const brand = el('a', { class: 'brand', href: '#home' }, [
-    el('span', { class: 'brand-mark', 'aria-hidden': 'true' }, site.meta.mark),
-    el('span', {}, site.meta.name),
+    el('img', {
+      class: 'brand-logo',
+      src: './assets/img/logo.svg',
+      alt: '',
+      width: '30',
+      height: '30',
+    }),
+    el('span', { class: 'brand-name' }, site.meta.name),
   ]);
-  brand.addEventListener('click', (event) => {
-    event.preventDefault();
-    pager.goTo(0);
-  });
 
   const links = el('nav', { class: 'nav-links', 'aria-label': '主导航' });
-  modules.forEach((mod, index) => {
+  modules.forEach((mod) => {
     const link = el(
       'a',
       { class: 'nav-link', href: `#${mod.id}`, dataset: { nav: mod.id } },
       mod.label
     );
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      pager.goTo(index);
-    });
     links.append(link);
   });
 
-  nav.append(brand, links, createThemeToggle());
+  const actions = el('div', { class: 'nav-actions' }, [createThemeToggle()]);
+  const progress = el('span', { class: 'nav-progress', id: 'nav-progress', 'aria-hidden': 'true' });
+
+  nav.append(brand, links, actions, progress);
 }
 
-/* ---------- 左侧圆点 ---------- */
-function buildDots(modules) {
-  const dots = document.getElementById('dots');
-  if (!dots) return;
-  clear(dots);
+/* ---------- 滚动：顶栏收缩 + 进度条 ---------- */
+function bindScroll() {
+  const root = document.documentElement;
+  const progress = document.getElementById('nav-progress');
 
-  modules.forEach((mod, index) => {
-    const dot = el('button', {
-      class: 'dot',
-      type: 'button',
-      'aria-label': mod.label,
-      title: mod.label,
-      dataset: { dot: mod.id },
-    });
-    dot.addEventListener('click', () => pager.goTo(index));
-    dots.append(dot);
-  });
-}
-
-/* ---------- 页码 + 进度条 + 高亮 ---------- */
-function createIndicator(total) {
-  const counter = document.getElementById('pager-count');
-  const fill = document.getElementById('pager-fill');
-  const navLinks = [...document.querySelectorAll('[data-nav]')];
-  const dots = [...document.querySelectorAll('[data-dot]')];
-
-  return (index) => {
-    if (counter) {
-      const pad = (n) => String(n).padStart(2, '0');
-      counter.textContent = `${pad(index + 1)} / ${pad(total)}`;
+  const update = () => {
+    root.classList.toggle('is-scrolled', window.scrollY > 16);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.style.width = `${p * 100}%`;
     }
-    if (fill) fill.style.width = `${((index + 1) / total) * 100}%`;
-
-    navLinks.forEach((link, i) => {
-      if (i === index) link.dataset.active = 'true';
-      else delete link.dataset.active;
-    });
-    dots.forEach((dot, i) => {
-      dot.setAttribute('aria-current', i === index ? 'true' : 'false');
-    });
-  };
-}
-
-/* ---------- 底部提示，动一下就收 ---------- */
-function bindHint() {
-  const hint = document.getElementById('scroll-hint');
-  if (!hint) return;
-
-  const touch = window.matchMedia('(hover: none)').matches || window.innerWidth <= 760;
-  hint.textContent = touch ? '← 左右滑动翻页 →' : '滚轮 / ← → 翻页';
-
-  const hide = () => {
-    hint.classList.add('is-hidden');
-    clearTimeout(timer);
-    window.removeEventListener('wheel', hide);
-    window.removeEventListener('keydown', hide);
-    window.removeEventListener('touchstart', hide);
   };
 
-  const timer = setTimeout(hide, 5200);
-  window.addEventListener('wheel', hide, { passive: true, once: true });
-  window.addEventListener('keydown', hide, { once: true });
-  window.addEventListener('touchstart', hide, { passive: true, once: true });
-}
-
-function mountSections(modules) {
-  const rail = document.getElementById('main');
-  if (!rail) return null;
-  clear(rail);
-
-  for (const mod of modules) {
-    try {
-      rail.append(mod.render({ site }));
-    } catch (error) {
-      // 单个模块坏了不该整页空掉
-      console.error(`[module:${mod.id}] 渲染失败`, error);
-    }
-  }
-  return rail;
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }
 
 function boot() {
@@ -147,18 +85,26 @@ function boot() {
   }
 
   const modules = getModules();
-
   buildNav(modules);
-  buildDots(modules);
+  bindScroll();
 
-  const rail = mountSections(modules);
-  if (!rail) return;
+  const view = document.getElementById('view');
+  if (!view) return;
 
-  const update = createIndicator(modules.length);
-  pager = createPager(rail, { onChange: update });
-  update(pager.index);
+  createRouter({
+    view,
+    modules,
+    onChange: (id) => {
+      document.querySelectorAll('[data-nav]').forEach((link) => {
+        if (link.dataset.nav === id) link.dataset.active = 'true';
+        else delete link.dataset.active;
+      });
+      const mod = modules.find((m) => m.id === id);
+      document.title = id === 'home' || !mod ? site.meta.name : `${mod.label} · ${site.meta.name}`;
+    },
+  });
 
-  bindHint();
+  createAI();
 }
 
 if (document.readyState === 'loading') {

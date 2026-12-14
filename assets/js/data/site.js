@@ -24,6 +24,17 @@ export const site = {
     ],
   },
 
+  shortcuts: [
+    { id: 'fpv', k: 'LINOFPV', v: '穿越机记录', d: '机型、飞场、剪辑，都在这一页。' },
+    { id: 'projects', k: 'Projects', v: '做出来的东西', d: '个人主页冒出来的那些小项目。' },
+    { id: 'notes', k: 'Notes', v: '最近写的', d: '零碎记录和踩过的坑。' },
+  ],
+
+  ai: {
+    endpoint: 'https://api.deepseek.com/chat/completions',
+    model: 'deepseek-chat',
+  },
+
   about: {
     label: 'About',
     title: '先把东西做出来，再谈好不好看',

@@ -14,7 +14,8 @@
   <meta property="og:description" content="前端、工具，还有 LINOFPV 的飞行记录。" />
   <meta property="og:url" content="https://linoxx00xx.github.io/" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236aa8ff'/%3E%3Cstop offset='1' stop-color='%23b07dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext x='50' y='70' font-size='54' font-weight='600' font-family='-apple-system,Segoe UI,sans-serif' fill='%23fff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg" />
+  <link rel="apple-touch-icon" href="./assets/img/logo.svg" />
 
   <link rel="stylesheet" href="./assets/css/tokens.css" />
   <link rel="stylesheet" href="./assets/css/base.css" />
@@ -39,22 +40,13 @@
     <span class="veil"></span>
   </div>
 
-  <a class="skip-link" href="#main">跳到正文</a>
+  <a class="skip-link" href="#view">跳到正文</a>
 
   <header class="nav">
     <div class="nav-inner" id="nav"></div>
   </header>
 
-  <main id="main" class="rail" aria-label="页面分屏"></main>
-
-  <nav class="dots" id="dots" aria-label="分屏导航"></nav>
-
-  <div class="pager" id="pager" aria-hidden="true">
-    <span class="pager-count" id="pager-count">01 / 06</span>
-    <span class="pager-bar"><span class="pager-fill" id="pager-fill"></span></span>
-  </div>
-
-  <p class="scroll-hint" id="scroll-hint">滚轮 / ← → 翻页</p>
+  <main id="view" class="view" tabindex="-1"></main>
 
   <script type="module" src="./assets/js/main.js"></script>
 </body>
