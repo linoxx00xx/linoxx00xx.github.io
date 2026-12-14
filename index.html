@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>linoxx00xx</title>
-  <meta name="description" content="linoxx00xx 的个人主页 —— 一些作品、一些笔记，保持简单。" />
+  <meta name="description" content="linoxx00xx 的个人主页 —— 前端、工具，还有 LINOFPV 的飞行记录。" />
   <meta name="author" content="linoxx00xx" />
-  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#05060a" />
+  <meta name="theme-color" content="#e9edf5" media="(prefers-color-scheme: light)" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="linoxx00xx" />
-  <meta property="og:description" content="linoxx00xx 的个人主页 —— 一些作品、一些笔记，保持简单。" />
+  <meta property="og:description" content="前端、工具，还有 LINOFPV 的飞行记录。" />
+  <meta property="og:url" content="https://linoxx00xx.github.io/" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a84ff'/%3E%3Cstop offset='1' stop-color='%23bf5af2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext x='50' y='70' font-size='54' font-weight='600' font-family='-apple-system,Segoe UI,sans-serif' fill='%23fff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236aa8ff'/%3E%3Cstop offset='1' stop-color='%23b07dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ctext x='50' y='70' font-size='54' font-weight='600' font-family='-apple-system,Segoe UI,sans-serif' fill='%23fff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
 
   <link rel="stylesheet" href="./assets/css/tokens.css" />
   <link rel="stylesheet" href="./assets/css/base.css" />
@@ -21,26 +22,39 @@
   <link rel="stylesheet" href="./assets/css/components.css" />
 
   <script>
-    // 先定主题再上样式，避免亮/暗色闪一下
+    // 主题先落地，避免闪一下。默认深色，用户切过就记住。
     document.documentElement.classList.add('js');
     try {
-      var forced = new URLSearchParams(location.search).get('theme'); // ?theme=dark 可以强制定制预览
+      var forced = new URLSearchParams(location.search).get('theme');
       var saved = localStorage.getItem('site-theme');
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = forced || saved || (prefersDark ? 'dark' : 'light');
-    } catch (e) { /* 隐私模式下忽略 */ }
+      document.documentElement.dataset.theme = forced || saved || 'dark';
+    } catch (e) { /* 隐私模式忽略 */ }
   </script>
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="veil"></span>
+  </div>
+
   <a class="skip-link" href="#main">跳到正文</a>
 
   <header class="nav">
     <div class="nav-inner" id="nav"></div>
   </header>
 
-  <main id="main"></main>
+  <main id="main" class="rail" aria-label="页面分屏"></main>
 
-  <footer class="footer" id="footer"></footer>
+  <nav class="dots" id="dots" aria-label="分屏导航"></nav>
+
+  <div class="pager" id="pager" aria-hidden="true">
+    <span class="pager-count" id="pager-count">01 / 06</span>
+    <span class="pager-bar"><span class="pager-fill" id="pager-fill"></span></span>
+  </div>
+
+  <p class="scroll-hint" id="scroll-hint">滚轮 / ← → 翻页</p>
 
   <script type="module" src="./assets/js/main.js"></script>
 </body>

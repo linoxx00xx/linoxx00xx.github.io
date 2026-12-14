@@ -3,50 +3,61 @@ import { site } from '../data/site.js';
 
 const { projects } = site;
 
-function projectCard(item, index) {
+function projectRow(item, index) {
+  const body = el('div', { class: 'row-main' }, [
+    el(
+      'div',
+      { class: 'row-title' },
+      item.href ? el('a', { href: item.href, ...externalAttrs(item.href) }, item.title) : el('span', {}, item.title)
+    ),
+    el('p', { class: 'row-desc' }, item.desc),
+    item.tags && item.tags.length
+      ? el('ul', { class: 'tags' }, item.tags.map((tag) => el('li', { class: 'tag' }, tag)))
+      : null,
+  ]);
+
+  const content = [
+    el('span', { class: 'row-date' }, item.year || '—'),
+    body,
+    el(
+      'span',
+      { class: 'row-tail' },
+      item.href ? [el('span', { class: 'row-arrow', 'aria-hidden': 'true' }, '→')] : [el('span', {}, '待补')]
+    ),
+  ];
+
   return el(
-    'article',
+    item.href ? 'a' : 'div',
     {
-      class: 'card',
-      'data-reveal': '',
-      style: { '--reveal-delay': `${Math.min(index, 6) * 70}ms` },
+      class: 'row',
+      href: item.href,
+      ...(item.href ? externalAttrs(item.href) : {}),
+      'data-anim': '',
+      style: { '--d': `${140 + index * 60}ms` },
     },
-    [
-      el('div', { class: 'project-top' }, [
-        el('h3', { class: 'card-title' }, item.title),
-        item.year ? el('span', { class: 'small muted' }, item.year) : null,
-      ]),
-      el('p', { class: 'card-desc' }, item.desc),
-      item.tags && item.tags.length
-        ? el('ul', { class: 'tags' }, item.tags.map((tag) => el('li', { class: 'tag' }, tag)))
-        : null,
-      item.href
-        ? el('a', { class: 'card-link', href: item.href, ...externalAttrs(item.href) }, [
-            item.linkLabel || '查看',
-            el('span', { class: 'arrow', 'aria-hidden': 'true' }, '→'),
-          ])
-        : null,
-    ]
+    content
   );
 }
 
 export default {
   id: 'projects',
   label: '作品',
-  order: 30,
+  order: 40,
   render() {
-    return el('section', { class: 'section', id: 'projects' }, [
-      el('div', { class: 'shell' }, [
-        el('header', { class: 'section-head', 'data-reveal': '' }, [
-          el('p', { class: 'eyebrow' }, projects.eyebrow),
-          el('h2', { class: 'section-title' }, projects.title),
-          el('p', { class: 'section-desc' }, projects.desc),
+    return el('section', { class: 'screen', id: 'projects' }, [
+      el('div', { class: 'screen-inner' }, [
+        el('div', { class: 'split' }, [
+          el('p', { class: 'split-label', 'data-anim': '' }, projects.label),
+          el('div', {}, [
+            el('h2', { class: 'title', 'data-anim': '', style: { '--d': '50ms' } }, projects.title),
+            el('p', { class: 'sub', 'data-anim': '', style: { '--d': '90ms' } }, projects.desc),
+            el(
+              'div',
+              { class: 'list' },
+              projects.items.map((item, index) => projectRow(item, index))
+            ),
+          ]),
         ]),
-        el(
-          'div',
-          { class: 'grid-projects' },
-          projects.items.map((item, index) => projectCard(item, index))
-        ),
       ]),
     ]);
   },

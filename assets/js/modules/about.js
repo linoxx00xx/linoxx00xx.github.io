@@ -8,28 +8,28 @@ export default {
   label: '关于',
   order: 20,
   render() {
-    return el('section', { class: 'section', id: 'about' }, [
-      el('div', { class: 'shell' }, [
-        el('header', { class: 'section-head', 'data-reveal': '' }, [
-          el('p', { class: 'eyebrow' }, about.eyebrow),
-          el('h2', { class: 'section-title' }, about.title),
-        ]),
-        el('div', { class: 'about-grid' }, [
-          el(
-            'div',
-            { class: 'about-copy', 'data-reveal': '' },
-            about.paragraphs.map((text) => el('p', { html: text }))
-          ),
-          el(
-            'ul',
-            { class: 'facts', 'data-reveal': '', style: { '--reveal-delay': '80ms' } },
-            about.facts.map((fact) =>
-              el('li', { class: 'fact' }, [
-                el('span', { class: 'fact-k' }, fact.k),
-                el('span', { class: 'fact-v' }, fact.v),
-              ])
-            )
-          ),
+    return el('section', { class: 'screen', id: 'about' }, [
+      el('div', { class: 'screen-inner' }, [
+        el('div', { class: 'split' }, [
+          el('p', { class: 'split-label', 'data-anim': '' }, about.label),
+          el('div', {}, [
+            el('h2', { class: 'title', 'data-anim': '', style: { '--d': '60ms' } }, about.title),
+            el(
+              'div',
+              { class: 'copy', 'data-anim': '', style: { '--d': '120ms' } },
+              about.paragraphs.map((text) => el('p', { html: text }))
+            ),
+            el(
+              'div',
+              { class: 'kv', 'data-anim': '', style: { '--d': '190ms' } },
+              about.facts.map((fact) =>
+                el('div', { class: 'kv-row' }, [
+                  el('span', { class: 'kv-k' }, fact.k),
+                  el('span', { class: 'kv-v' }, fact.v),
+                ])
+              )
+            ),
+          ]),
         ]),
       ]),
     ]);
